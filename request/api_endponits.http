@@ -1,0 +1,74 @@
+### Variables
+
+@auth = Token
+@domain = tennis.bzzoiro
+@extension = com
+@path = api
+@protocol = https
+@url = {{protocol}}://{{domain}}.{{extension}}/{{path}}
+
+
+### 1. Live matches (actualiza cada 30 segundos)
+
+GET {{url}}/live/ HTTP/1.1
+Arthorization: {{auth}}
+
+
+### 2. Rankings ATP top 10
+
+GET {{url}}/rankings/?type=ATP&top=10 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 3. Rankings WTA top 10
+
+GET {{url}}/rankings/?type=WTA&top=10 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 4. Partidos finalizados paginados de 10
+
+GET {{url}}/matches/?status=finished&limit=10&offset=0 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 5. Partidos por fecha paginados de 10
+
+GET {{url}}/matches/?date_from=2026-04-01&limit=10&offset=0 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 6. Detalle de un partido con stats completas
+
+GET {{url}}/matches/32753/ HTTP/1.1
+Authorization: {{auth}}
+
+
+### 7. Buscar jugador por nombre
+
+GET {{url}}/players/?search=Carlos%20Alcaraz HTTP/1.1
+Authorization: {{auth}}
+
+
+### 8. Todos los jugadores paginados de 10
+
+GET {{url}}/players/?limit=10&offset=0 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 9. Predicciones ML paginadas de 10
+
+GET {{url}}/predictions/?limit=10&offset=0 HTTP/1.1
+Authorization: {{auth}}
+
+
+### 10. Torneos paginados de 10
+
+
+### 
+
+
+### 
+
+GET {{url}}/tournaments/?limit=10&offset=0 HTTP/1.1
+Authorization: {{auth}}
